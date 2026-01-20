@@ -1,0 +1,8 @@
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key_here
+STRIPE_PUBLIC_KEY=pk_test_your_stripe_public_key_here
+
+EMAIL_USER=oluwafizzyjay@gmail.com
+EMAIL_PASSWORD=your_gmail_app_password_here
+
+NODE_ENV=development
+PORT=5000

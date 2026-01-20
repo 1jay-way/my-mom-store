@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tessy Store - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🛍️ My Moms Store</h1>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#cart">Cart</a></li>
+                </ul>
+            </nav>
+            <div class="cart-info">                <div id="user-section">
+                    <button class="user-btn" onclick="toggleUserMenu()">👤 Account</button>
+                    <div class="user-menu" id="user-menu">
+                        <button onclick="viewProfile()">My Profile</button>
+                        <button onclick="viewMyOrders()">My Orders</button>
+                        <button onclick="logout()">Logout</button>
+                    </div>
+                </div>                <button class="cart-toggle" onclick="toggleCart()">
+                    🛒 Cart (<span id="cart-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Welcome to my mom Store</h2>
+                <p>Discover amazing products at great prices</p>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="container">
+                <h2>Our Products</h2>
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="total-price">0.00</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </aside>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3>Choose Payment Method</h3>
+                <button class="close-payment" onclick="closePaymentModal()">✕</button>
+            </div>
+            
+            <div class="payment-body">
+                <div class="order-summary">
+                    <h4>Order Summary</h4>
+                    <div class="summary-item">
+                        <span>Order ID:</span>
+                        <span id="order-id" style="color: #667eea; font-weight: bold; font-family: monospace;">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Items:</span>
+                        <span id="summary-items">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total:</span>
+                        <span id="summary-total">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="business-details">
+                    <h4>Payment Recipient</h4>
+                    <div class="business-info">
+                        <p><strong>Business Name:</strong> Tessy Store Inc.</p>
+                        <p><strong>Email:</strong> oluwafizzyjay@gmail.com</p>
+                        <p><strong>Phone:</strong> +2348032081750</p>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Bank Transfer Details</h4>
+                <div class="bank-details">
+                    <p><strong>Bank Name:</strong> OPAY LTD</p>
+                    <p><strong>Account Holder:</strong> SANNI VICTORIA</p>
+                    <p><strong>Account Number:</strong> 8073838927</p>
+                    <p><strong>Routing Number:</strong> 021000021</p>
+                    <p><strong>SWIFT Code:</strong> GCBKUS33</p>
+                    <p><strong>IBAN:</strong> US12 GCBK 0021 0000 0123 4567 890</p>
+                </div>
+
+                <div style="background: #fef3c7; padding: 1rem; border-radius: 6px; margin-top: 1.5rem; border-left: 4px solid #f59e0b;">
+                    <p style="margin: 0; color: #92400e;"><strong>⚠️ Important:</strong> Please include your Order ID in the transfer reference so we can identify your payment.</p>
+                </div>
+            </div>
+
+            <div class="payment-footer">
+                <button class="cancel-btn" onclick="closePaymentModal()">Cancel</button>
+                <button class="pay-btn" onclick="processPayment()">Send Order & Bank Details</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Tessy Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
