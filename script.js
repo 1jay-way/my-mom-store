@@ -1,4 +1,4 @@
-//API Base URL
+/*API Base URL
 const API_URL = 'http://localhost:5000';
 
 // ===== USER =====
@@ -303,3 +303,133 @@ document.addEventListener("click", (e) => {
     }
 });
 */
+// API Base URL
+const API_URL = 'http://localhost:5000';
+
+// Current logged-in user
+let currentUser = null;
+
+// Product database
+const products = [
+    {
+        id: 1,
+        name: "Wireless Headphones",
+        category: "Electronics",
+        price: 79.99,
+        description: "High-quality wireless headphones with noise cancellation",
+        emoji: "🎧"
+    },
+    {
+        id: 2,
+        name: "Smart Watch",
+        category: "Electronics",
+        price: 199.99,
+        description: "Track your fitness and stay connected",
+        emoji: "⌚"
+    },
+    {
+        id: 3,
+        name: "Laptop Stand",
+        category: "Accessories",
+        price: 49.99,
+        description: "Ergonomic laptop stand for better posture",
+        emoji: "💻"
+    },
+    {
+        id: 4,
+        name: "USB-C Cable",
+        category: "Cables",
+        price: 15.99,
+        description: "Fast charging and data transfer USB-C cable",
+        emoji: "🔌"
+    },
+    {
+        id: 5,
+        name: "Portable Power Bank",
+        category: "Electronics",
+        price: 39.99,
+        description: "20000mAh portable battery for your devices",
+        emoji: "🔋"
+    },
+    {
+        id: 6,
+        name: "Wireless Keyboard",
+        category: "Electronics",
+        price: 69.99,
+        description: "Compact wireless keyboard for productivity",
+        emoji: "⌨️"
+    },
+    {
+        id: 7,
+        name: "Mouse Pad",
+        category: "Accessories",
+        price: 19.99,
+        description: "Large gaming mouse pad with non-slip base",
+        emoji: "🖱️"
+    },
+    {
+        id: 8,
+        name: "Phone Case",
+        category: "Accessories",
+        price: 24.99,
+        description: "Durable and stylish protective phone case",
+        emoji: "📱"
+    },
+    {
+        id: 9,
+        name: "Screen Protector",
+        category: "Accessories",
+        price: 9.99,
+        description: "Tempered glass screen protector for smartphones",
+        emoji: "🛡️"
+    },
+    {
+        id: 10,
+        name: "Webcam HD",
+        category: "Electronics",
+        price: 59.99,
+        description: "1080p HD webcam for video calls and streaming",
+        emoji: "📷"
+    },
+    {
+        id: 11,
+        name: "Desktop Lamp",
+        category: "Accessories",
+        price: 34.99,
+        description: "LED desk lamp with adjustable brightness",
+        emoji: "💡"
+    },
+    {
+        id: 12,
+        name: "Phone Stand",
+        category: "Accessories",
+        price: 12.99,
+        description: "Adjustable phone stand for desk or table",
+        emoji: "📲"
+    }
+];
+
+// Initialize cart from localStorage
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+// Check if user is logged in on page load
+document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+    updateCartUI();
+    
+    // Check for stored user session
+    const storedUser = localStorage.getItem('current_user');
+    if (storedUser) {
+        currentUser = JSON.parse(storedUser);
+        updateUserUI();
+    } else {
+        showLoginPrompt();
+    }
+});
+
+// Show login prompt on startup
+function showLoginPrompt() {
+    setTimeout(() => {
+        openAuthModal();
+    }, 500);
+}
