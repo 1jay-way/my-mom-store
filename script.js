@@ -1,4 +1,4 @@
-/* API Base URL
+//API Base URL
 const API_URL = 'http://localhost:5000';
 
 // ===== USER =====
@@ -163,9 +163,9 @@ function logout() {
     updateUserUI();
     showNotification("Logged out");
 }
-*/
 
-// ===== CONFIG =====
+
+/* ===== CONFIG =====
 const WHATSAPP_NUMBER = "2348032081750"; // your number (no +)
 
 // ===== STATE =====
@@ -302,3 +302,4 @@ document.addEventListener("click", (e) => {
         cartBox.classList.remove("active");
     }
 });
+*/
